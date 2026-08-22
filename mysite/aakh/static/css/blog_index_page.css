@@ -1,0 +1,39 @@
+.container {
+    max-width: 800px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px;
+}
+
+.blog-post {
+    background-color: #dddddde2;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.post-info{
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    font-size: 1.5rem;
+}
+
+.blog-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #000000;
+    font-weight: 600;
+}
+
+.description {
+    font-size: 1.2rem;
+    color: #1f1d1d;
+    text-align: center;
+    padding-bottom: 10px;
+}

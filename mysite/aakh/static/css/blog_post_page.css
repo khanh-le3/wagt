@@ -1,0 +1,57 @@
+.blog-post-container {
+    max-width: 800px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #dddddde2;
+    padding: 20px;
+}
+
+form{
+    padding-bottom: 10px;
+}
+
+.title{
+    test-align: center;
+}
+
+.author-info ul{
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+}
+
+.author-item{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.gallery{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tags{
+    margin: 5px;
+}
+
+.tag-button{
+    background-color: #6356ef;
+    padding: 5px;
+    color: white;
+    border-radius: 5px;
+}
+
+.tag-button:hover{
+    background-color: #6356ef;
+    text-decoration: underline;
+}
+
+.return{
+    padding: 5px;
+    margin-top: 10px;
+}

@@ -1,0 +1,67 @@
+{%extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+{% block extra_css %}
+<link rel = "stylesheet" href = "{% static 'css/blog_post_page.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class = "blog-post-container">
+    <h1 class = "title"> {{ page.title }}</h1>
+{% with authors=page.authors.all %}
+
+{% if authors %}
+<div class = "blog-post-authors">
+    <p>Written by</p>
+    <ul>
+    {% for author in authors %}
+    <li class = "author-item">
+        <span>
+            {{ author.name }}
+        </span>
+    </li>
+    {% endfor %}
+    </ul>
+</div>
+
+<p class = "date">Published on {{ page.date }}</p>
+
+<div class = "intro">
+    {{ page.intro|richtext }}
+</div>
+
+<div class = "body">
+    {{ page.body|richtext }}
+</div>
+
+{% with images=page.image_gallery.all %}
+{% if images %}
+
+<div class = "image-gallery">
+    {% for image in images %}
+    <div class = "gallery-item">
+        {% image image.image fill-240x240 %}
+        <p>{{ image.caption }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+
+
+{% with tags=page.tags.all %}
+{% if tags %}
+<div class = "tags">
+    {% for tag in tags %}
+    <a class = "tag-button" href = '{% slugurl "tags" %}?tag={{ tag }}'>{{ tag }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<a class = "return" href = {{page.get_parent.url}} class = "back-button">Back to Blog</a>
+
+{% endif %}
+{% endwith %}
+</div>
+{% endblock %}

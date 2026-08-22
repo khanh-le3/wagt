@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags %}
+
+{% block body_class %}template-homepage{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/welcome_page.css' %}">
+{% endblock extra_css %}
+
+{% block content %}
+
+{{ page.title }}
+<div class = "container">
+    {{ page.body|richtext }}
+</div>
+
+{% comment %}
+Delete the line below if you're just getting started and want to remove the welcome screen!
+include 'home/welcome_page.html'
+{% endcomment %}
+
+
+
+{% endblock content %}
